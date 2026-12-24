@@ -38,7 +38,7 @@ Right-click the tray icon for **Capture text**, **Settings…** and **Exit**.
 | Capture hotkey | Click the box, press the new key combination, then Save. If another app already uses it, PixToMe tells you and keeps the old one. |
 | Text language | The OCR language. "Windows default" uses your Windows language settings. |
 | Copy the text to the clipboard automatically | On by default. |
-| Start PixToMe when Windows starts | Adds or removes PixToMe from your Windows startup apps. |
+| Start PixToMe when Windows starts | Starts PixToMe when you sign in, using a small task in Windows Task Scheduler (named "PixToMe", no admin rights needed). |
 
 Settings are saved in `%AppData%\PixToMe\settings.json`.
 
@@ -78,7 +78,7 @@ This creates `publish\PixToMe.exe`, a single file (about 180 MB) with .NET built
 | File | Purpose |
 | --- | --- |
 | `Program.cs` | Entry point. Allows only one copy of PixToMe to run and shows errors instead of crashing. |
-| `Startup.cs` | The start-with-Windows registry entry, kept valid after a rename or move |
+| `Startup.cs` | Start with Windows: a sign-in task in Task Scheduler, kept valid after a rename or move |
 | `TrayContext.cs` | Tray icon, menu and hotkey handling |
 | `Hotkey.cs` | System-wide hotkey registration and key names |
 | `CaptureForm.cs` | Frozen screen, shadow, drag-to-select, popup placement |

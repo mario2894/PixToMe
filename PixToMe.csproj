@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -12,7 +12,7 @@
     <AssemblyName>PixToMe</AssemblyName>
     <RootNamespace>PixToMe</RootNamespace>
     <Product>PixToMe</Product>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <!-- SourceLink can't read SHA-256 git repositories yet, which breaks the build. -->
     <EnableSourceLink>false</EnableSourceLink>
   </PropertyGroup>

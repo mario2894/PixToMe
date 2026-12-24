@@ -3,11 +3,15 @@ namespace PixToMe;
 internal static class Program
 {
     [STAThread]
-    private static void Main()
+    private static void Main(string[] args)
     {
+        bool autostart = args.Contains(Startup.AutostartArgument, StringComparer.OrdinalIgnoreCase);
+
         using var mutex = new Mutex(true, "PixToMe.SingleInstance.7c1f2b", out bool isFirstInstance);
         if (!isFirstInstance)
         {
+            if (autostart) return;   // started at sign-in but already running: nothing to say
+
             MessageBox.Show("PixToMe is already running. Look for its icon in the system tray.",
                 "PixToMe", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
