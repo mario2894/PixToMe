@@ -1,4 +1,4 @@
-namespace PixRead;
+namespace PixToMe;
 
 /// <summary>The small window next to the selection that shows the recognized text.</summary>
 internal sealed class ResultPopup : Form
@@ -11,7 +11,7 @@ internal sealed class ResultPopup : Form
     {
         AutoScaleMode = AutoScaleMode.Dpi;
         AutoScaleDimensions = new SizeF(96F, 96F);
-        Text = "PixRead";
+        Text = "PixToMe";
         FormBorderStyle = FormBorderStyle.SizableToolWindow;
         StartPosition = FormStartPosition.Manual;
         ShowInTaskbar = false;

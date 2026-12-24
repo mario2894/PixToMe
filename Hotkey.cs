@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace PixRead;
+namespace PixToMe;
 
 /// <summary>Registers one system-wide hotkey and raises <see cref="Pressed"/> when it is used.</summary>
 internal sealed class HotkeyManager : NativeWindow, IDisposable

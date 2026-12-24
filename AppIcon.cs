@@ -1,9 +1,13 @@
 using System.Drawing.Drawing2D;
+using System.Runtime.InteropServices;
 
-namespace PixRead;
+namespace PixToMe;
 
 internal static class AppIcon
 {
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool DestroyIcon(IntPtr hIcon);
+
     /// <summary>Draws the tray icon: a blue square with a white "T" inside selection corners.</summary>
     public static Icon Create()
     {
@@ -26,6 +30,18 @@ internal static class AppIcon
             using var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
             g.DrawString("T", font, Brushes.White, new RectangleF(0, 0, 32, 32), format);
         }
-        return Icon.FromHandle(bmp.GetHicon());
+
+        // Icon.FromHandle does not own the handle, so copy the icon and free the handle
+        // (otherwise every Settings window leaks a GDI icon handle).
+        IntPtr handle = bmp.GetHicon();
+        try
+        {
+            using var borrowed = Icon.FromHandle(handle);
+            return (Icon)borrowed.Clone();
+        }
+        finally
+        {
+            DestroyIcon(handle);
+        }
     }
 }

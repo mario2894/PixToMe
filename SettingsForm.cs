@@ -1,14 +1,10 @@
-using Microsoft.Win32;
 using Windows.Media.Ocr;
 
-namespace PixRead;
+namespace PixToMe;
 
 /// <summary>Lets the user change the hotkey, OCR language and a few options.</summary>
 internal sealed class SettingsForm : Form
 {
-    private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string RunValueName = "PixRead";
-
     private readonly AppSettings settings;
     private readonly Func<Keys, Keys, bool> register;
     private readonly Action unregister;
@@ -17,7 +13,7 @@ internal sealed class SettingsForm : Form
     private readonly Label hotkeyHint = new() { AutoSize = true, ForeColor = Color.DimGray };
     private readonly ComboBox languageBox = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 240 };
     private readonly CheckBox clipboardBox = new() { Text = "Copy the text to the clipboard automatically", AutoSize = true };
-    private readonly CheckBox startupBox = new() { Text = "Start PixRead when Windows starts", AutoSize = true };
+    private readonly CheckBox startupBox = new() { Text = "Start PixToMe when Windows starts", AutoSize = true };
 
     private Keys newModifiers;
     private Keys newKey;
@@ -38,7 +34,7 @@ internal sealed class SettingsForm : Form
 
         AutoScaleMode = AutoScaleMode.Dpi;
         AutoScaleDimensions = new SizeF(96F, 96F);
-        Text = "PixRead Settings";
+        Text = "PixToMe Settings";
         Icon = AppIcon.Create();
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
@@ -97,7 +93,7 @@ internal sealed class SettingsForm : Form
         hotkeyBox.KeyDown += OnHotkeyBoxKeyDown;
 
         clipboardBox.Checked = settings.CopyToClipboard;
-        startupBox.Checked = IsStartupEnabled();
+        startupBox.Checked = Startup.IsEnabled();
         FillLanguages();
     }
 
@@ -172,10 +168,19 @@ internal sealed class SettingsForm : Form
         settings.HotkeyKey = newKey;
         settings.OcrLanguage = (languageBox.SelectedItem as LanguageItem)?.Tag;
         settings.CopyToClipboard = clipboardBox.Checked;
-        settings.Save();
-        SetStartup(startupBox.Checked);
+        saved = true;   // the new hotkey is live from here on, even if writing the file fails
 
-        saved = true;
+        try
+        {
+            settings.Save();
+            Startup.SetEnabled(startupBox.Checked);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, "The settings are in use now, but could not be saved for next time:\n\n" + ex.Message,
+                "PixToMe", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
         Close();
     }
 
@@ -183,20 +188,5 @@ internal sealed class SettingsForm : Form
     {
         RestoreOldHotkey();
         base.OnFormClosed(e);
-    }
-
-    private static bool IsStartupEnabled()
-    {
-        using var key = Registry.CurrentUser.OpenSubKey(RunKeyPath);
-        return key?.GetValue(RunValueName) != null;
-    }
-
-    private static void SetStartup(bool enabled)
-    {
-        using var key = Registry.CurrentUser.CreateSubKey(RunKeyPath);
-        if (enabled && Environment.ProcessPath != null)
-            key.SetValue(RunValueName, $"\"{Environment.ProcessPath}\"");
-        else if (!enabled)
-            key.DeleteValue(RunValueName, throwOnMissingValue: false);
     }
 }

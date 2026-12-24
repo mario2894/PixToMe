@@ -1,10 +1,10 @@
-# PixRead
+# PixToMe
 
 Lightweight Windows tray app for screen OCR. Press a hotkey, the screen freezes, drag a box, and the text appears in a popup next to it, copied to your clipboard. Uses the built-in Windows OCR, runs fully offline.
 
 ## Download
 
-Get **PixRead.exe** from the [latest release](https://github.com/mario2894/PixRead/releases/latest). It's a single file with everything built in, so there's nothing to install. Just run it.
+Get **PixToMe.exe** from the [latest release](https://github.com/mario2894/PixToMe/releases/latest). It's a single file with everything built in, so there's nothing to install. Just run it.
 
 Because the exe isn't code-signed, Windows SmartScreen may warn you the first time. Click **More info**, then **Run anyway**.
 
@@ -21,13 +21,13 @@ Because the exe isn't code-signed, Windows SmartScreen may warn you the first ti
 
 ## How to use
 
-1. Start `PixRead.exe`. A blue **T** icon appears in the system tray.
+1. Start `PixToMe.exe`. A blue **T** icon appears in the system tray.
 2. Press **Ctrl + Alt + Shift + O**, or left-click the tray icon.
 3. Drag a box over the text or numbers you want to read.
 4. The text appears in a popup next to the box and is already on your clipboard.
 5. Drag another box to read something else. Press **Esc**, right-click, or close the popup to finish.
 
-<img src="docs/demo.gif" alt="PixRead demo: drag a box over a number and it appears in a popup, copied to the clipboard" width="480">
+<img src="docs/demo.gif" alt="PixToMe demo: drag a box over a number and it appears in a popup, copied to the clipboard" width="480">
 
 Right-click the tray icon for **Capture text**, **Settings…** and **Exit**.
 
@@ -35,12 +35,14 @@ Right-click the tray icon for **Capture text**, **Settings…** and **Exit**.
 
 | Option | What it does |
 | --- | --- |
-| Capture hotkey | Click the box, press the new key combination, then Save. If another app already uses it, PixRead tells you and keeps the old one. |
+| Capture hotkey | Click the box, press the new key combination, then Save. If another app already uses it, PixToMe tells you and keeps the old one. |
 | Text language | The OCR language. "Windows default" uses your Windows language settings. |
 | Copy the text to the clipboard automatically | On by default. |
-| Start PixRead when Windows starts | Adds or removes PixRead from your Windows startup apps. |
+| Start PixToMe when Windows starts | Adds or removes PixToMe from your Windows startup apps. |
 
-Settings are saved in `%AppData%\PixRead\settings.json`.
+Settings are saved in `%AppData%\PixToMe\settings.json`.
+
+> **Upgrading from PixRead?** PixToMe is the same app under its new name. Exit the old PixRead from its tray icon, then start PixToMe. Your settings and the start-with-Windows option are carried over automatically.
 
 ### Adding an OCR language
 
@@ -53,13 +55,13 @@ Add-WindowsCapability -Online -Name "Language.OCR~~~hr-HR~0.0.1.0"
 ## Requirements
 
 - Windows 10 version 2004 (build 19041) or newer, or Windows 11
-- To build: the [.NET SDK](https://dotnet.microsoft.com/download) 8 or newer
+- To build: the [.NET SDK](https://dotnet.microsoft.com/download) 10 or newer
 
 ## Build and run
 
 ```powershell
-git clone https://github.com/mario2894/PixRead.git
-cd PixRead
+git clone https://github.com/mario2894/PixToMe.git
+cd PixToMe
 dotnet run
 ```
 
@@ -69,13 +71,14 @@ dotnet run
 dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
 ```
 
-This creates `publish\PixRead.exe`, a single file (about 180 MB) with .NET built in. It runs on any 64-bit Windows 10/11 PC without installing anything. If you move the exe after turning on "Start PixRead when Windows starts", turn that option off and on again so Windows uses the new location.
+This creates `publish\PixToMe.exe`, a single file (about 180 MB) with .NET built in. It runs on any 64-bit Windows 10/11 PC without installing anything. If you move or rename the exe after turning on "Start PixToMe when Windows starts", just start it once from its new place and it fixes the startup entry itself.
 
 ## Project layout
 
 | File | Purpose |
 | --- | --- |
-| `Program.cs` | Entry point. Allows only one copy of PixRead to run. |
+| `Program.cs` | Entry point. Allows only one copy of PixToMe to run and shows errors instead of crashing. |
+| `Startup.cs` | The start-with-Windows registry entry, kept valid after a rename or move |
 | `TrayContext.cs` | Tray icon, menu and hotkey handling |
 | `Hotkey.cs` | System-wide hotkey registration and key names |
 | `CaptureForm.cs` | Frozen screen, shadow, drag-to-select, popup placement |

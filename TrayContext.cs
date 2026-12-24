@@ -1,6 +1,6 @@
-namespace PixRead;
+namespace PixToMe;
 
-/// <summary>Runs PixRead in the system tray and listens for the capture hotkey.</summary>
+/// <summary>Runs PixToMe in the system tray and listens for the capture hotkey.</summary>
 internal sealed class TrayContext : ApplicationContext
 {
     private readonly NotifyIcon tray;
@@ -32,13 +32,13 @@ internal sealed class TrayContext : ApplicationContext
         string keys = HotkeyText.Format(settings.HotkeyModifiers, settings.HotkeyKey);
         if (hotkey.Register(settings.HotkeyModifiers, settings.HotkeyKey))
         {
-            tray.ShowBalloonTip(3000, "PixRead is running",
+            tray.ShowBalloonTip(3000, "PixToMe is running",
                 $"Press {keys} to read text from the screen.", ToolTipIcon.Info);
         }
         else
         {
             tray.ShowBalloonTip(6000, "Hotkey is taken",
-                $"Another app already uses {keys}. Right-click the PixRead tray icon and open Settings to pick a different one.",
+                $"Another app already uses {keys}. Right-click the PixToMe tray icon and open Settings to pick a different one.",
                 ToolTipIcon.Warning);
         }
         UpdateTooltip();
@@ -46,7 +46,7 @@ internal sealed class TrayContext : ApplicationContext
 
     private void UpdateTooltip()
     {
-        string text = $"PixRead ({HotkeyText.Format(settings.HotkeyModifiers, settings.HotkeyKey)})";
+        string text = $"PixToMe ({HotkeyText.Format(settings.HotkeyModifiers, settings.HotkeyKey)})";
         tray.Text = text.Length > 63 ? text[..63] : text;
     }
 
@@ -54,13 +54,28 @@ internal sealed class TrayContext : ApplicationContext
     {
         if (capture != null) return;   // already capturing
 
-        capture = new CaptureForm(settings);
-        capture.FormClosed += (_, _) =>
+        CaptureForm form;
+        try
+        {
+            // Taking the screenshot fails while Windows shows a secure screen
+            // (lock screen, UAC prompt, Ctrl+Alt+Del). Don't let that end the app.
+            form = new CaptureForm(settings);
+        }
+        catch (Exception ex)
+        {
+            tray.ShowBalloonTip(4000, "Can't capture right now",
+                "Windows did not allow a screenshot at this moment. Try again.", ToolTipIcon.Warning);
+            System.Diagnostics.Debug.WriteLine(ex);
+            return;
+        }
+
+        capture = form;
+        form.FormClosed += (_, _) =>
         {
             capture = null;   // a closed window disposes itself
         };
-        capture.Show();
-        capture.Activate();
+        form.Show();
+        form.Activate();
     }
 
     private void ShowSettings()

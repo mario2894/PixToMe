@@ -1,6 +1,6 @@
 using System.Drawing.Imaging;
 
-namespace PixRead;
+namespace PixToMe;
 
 /// <summary>
 /// Freezes the screen under a light shadow. The user drags a box, the box is shown at full
@@ -42,7 +42,7 @@ internal sealed class CaptureForm : Form
         TopMost = true;
         KeyPreview = true;
         Cursor = Cursors.Cross;
-        Text = "PixRead capture";
+        Text = "PixToMe capture";
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
     }
 

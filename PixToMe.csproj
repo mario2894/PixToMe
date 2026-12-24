@@ -3,15 +3,16 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <!-- The Windows 10 SDK target gives access to the built-in Windows OCR engine (Windows.Media.Ocr). -->
-    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <AssemblyName>PixRead</AssemblyName>
-    <RootNamespace>PixRead</RootNamespace>
-    <Version>1.0.0</Version>
+    <AssemblyName>PixToMe</AssemblyName>
+    <RootNamespace>PixToMe</RootNamespace>
+    <Product>PixToMe</Product>
+    <Version>1.1.0</Version>
     <!-- SourceLink can't read SHA-256 git repositories yet, which breaks the build. -->
     <EnableSourceLink>false</EnableSourceLink>
   </PropertyGroup>

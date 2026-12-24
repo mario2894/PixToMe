@@ -5,7 +5,7 @@ using Windows.Graphics.Imaging;
 using Windows.Media.Ocr;
 using Windows.Storage.Streams;
 
-namespace PixRead;
+namespace PixToMe;
 
 /// <summary>Reads text from an image with the OCR engine built into Windows (offline).</summary>
 internal static class OcrService
@@ -13,7 +13,7 @@ internal static class OcrService
     public static async Task<string> RecognizeAsync(Bitmap image, string? languageTag)
     {
         OcrEngine? engine = null;
-        if (!string.IsNullOrEmpty(languageTag))
+        if (!string.IsNullOrEmpty(languageTag) && Language.IsWellFormed(languageTag))
         {
             var language = new Language(languageTag);
             if (OcrEngine.IsLanguageSupported(language))
